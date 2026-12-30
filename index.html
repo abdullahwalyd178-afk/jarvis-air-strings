@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS Air Strings — holographic hand instrument</title>
+<meta name="description" content="A Jarvis-style holographic interface where you draw glowing strings in mid-air and pluck them. MediaPipe hand tracking + Karplus-Strong synthesis, 100% on-device.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<video id="cam" playsinline muted></video>
+<canvas id="stage"></canvas>
+
+<header class="panel" id="panel-title">
+  <div class="panel-tag">SYS // ONLINE</div>
+  <h1>JARVIS<span>AIR STRINGS</span></h1>
+  <p>Pinch to draw a string. Sweep a finger through it to play.</p>
+  <div class="row">
+    <button id="btn-start">Enable camera</button>
+    <button id="btn-mouse">Mouse mode</button>
+  </div>
+  <p class="hint" id="status">Camera is off. Everything runs on your device — no video leaves it.</p>
+</header>
+
+<aside class="panel" id="panel-controls">
+  <div class="panel-tag">INSTRUMENT</div>
+  <label>Scale
+    <select id="scale">
+      <option value="pentatonic">Pentatonic</option>
+      <option value="hijaz">Hijaz (مقام حجاز)</option>
+      <option value="rast">Rast (مقام راست)</option>
+      <option value="minor">Natural minor</option>
+    </select>
+  </label>
+  <label>Reverb <input id="reverb" type="range" min="0" max="100" value="35"></label>
+  <div class="row">
+    <button id="btn-strum">Strum all</button>
+    <button id="btn-clear">Clear</button>
+  </div>
+  <div class="readout"><span>STRINGS</span><strong id="count">0</strong></div>
+  <div class="readout"><span>HANDS</span><strong id="hands">0</strong></div>
+  <div class="readout"><span>LAST NOTE</span><strong id="note">—</strong></div>
+</aside>
+
+<footer class="panel" id="panel-help">
+  <div class="panel-tag">GESTURES</div>
+  <ul>
+    <li><b>Pinch + drag + release</b> — draw a string (long = low, short = high)</li>
+    <li><b>Pinch with both hands</b> — stretch one string between them</li>
+    <li><b>Sweep index / middle finger</b> through a string — pluck it</li>
+    <li><b>Open palm, hold</b> — clear all strings</li>
+  </ul>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

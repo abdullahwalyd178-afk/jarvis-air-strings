@@ -1,0 +1,35 @@
+:root{
+  --cyan:#57e6ff; --cyan-dim:rgba(87,230,255,.35); --gold:#ffd27a;
+  --panel:rgba(4,24,38,.62); --text:#dff6ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#01060c;color:var(--text);
+  font-family:"Segoe UI",system-ui,sans-serif}
+#cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;
+  transform:scaleX(-1);opacity:.55;filter:saturate(.8) contrast(1.05)}
+#stage{position:fixed;inset:0;width:100%;height:100%}
+.panel{position:fixed;z-index:5;background:var(--panel);border:1px solid var(--cyan-dim);
+  border-radius:10px;padding:14px 16px;backdrop-filter:blur(8px);
+  box-shadow:0 0 24px rgba(87,230,255,.15), inset 0 0 18px rgba(87,230,255,.05)}
+.panel-tag{font-size:10px;letter-spacing:.35em;color:var(--cyan);margin-bottom:8px}
+#panel-title{top:18px;left:18px;max-width:340px}
+#panel-title h1{margin:0;font-size:30px;letter-spacing:.18em;font-weight:300}
+#panel-title h1 span{display:block;color:var(--cyan);font-weight:700}
+#panel-title p{margin:8px 0;font-size:13px;line-height:1.5;color:#a9d8ea}
+.hint{font-size:11px!important;color:#7fb6cc!important}
+#panel-controls{top:18px;right:18px;width:230px;display:flex;flex-direction:column;gap:10px}
+#panel-help{bottom:18px;left:18px;max-width:380px}
+#panel-help ul{margin:0;padding-left:16px;font-size:12px;line-height:1.7;color:#a9d8ea}
+.row{display:flex;gap:8px}
+button,select{background:rgba(87,230,255,.08);color:var(--text);border:1px solid var(--cyan-dim);
+  border-radius:6px;padding:8px 12px;font-size:13px;cursor:pointer}
+button:hover{background:rgba(87,230,255,.22)}
+label{font-size:12px;display:flex;flex-direction:column;gap:5px;color:#a9d8ea}
+input[type=range]{accent-color:var(--cyan)}
+.readout{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.2em;color:#7fb6cc}
+.readout strong{color:var(--gold);font-size:14px;letter-spacing:0}
+@media (max-width:760px){
+  #panel-help{display:none}
+  #panel-title{max-width:62vw} #panel-controls{width:170px}
+  #panel-title h1{font-size:20px}
+}
